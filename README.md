@@ -1,171 +1,125 @@
 # Supply Chain & Inventory Optimization Dashboard
 
-## Project Overview
+An end-to-end supply chain analytics portfolio project built with **Python, MySQL, SQL, and Power BI**. The analysis covers sales, order-item delivery risk, shipping performance, product demand, customer segments, and regional markets. It also demonstrates an assumption-based replenishment planning scenario.
 
-An end-to-end Supply Chain Analytics and Inventory Optimization project developed using Python, MySQL, and Power BI.
-
-The project analyzes supply chain operations, delivery performance, product demand, customer behavior, sales, and replenishment planning to identify operational inefficiencies and support data-driven business decisions.
-
-**Tools & Technologies:** Python | Pandas | MySQL | SQL | Power BI | DAX | GitHub
-
-## Business Objectives
-
-- Analyze overall supply chain sales and order performance.
-- Identify late delivery risks and shipping inefficiencies.
-- Evaluate product and category sales performance.
-- Understand customer and regional market performance.
-- Develop a demand-based inventory replenishment planning scenario.
-
-## Dataset
-
-The project uses the DataCo Smart Supply Chain dataset.
-
-- Original records: 180,519 order-item records.
-- Unique orders: 65,752.
-- Unique customers: 20,652.
-- Unique products: 118.
-
-Sensitive customer information was excluded during data preparation.
-
-## Technology Stack
-
-| Technology | Purpose |
-|---|---|
-| Python | Data cleaning and validation |
-| Pandas | Data processing |
-| MySQL | Data storage and dimensional modeling |
-| SQL | Data transformation and analysis |
-| Power BI | Interactive dashboards |
-| DAX | Business metrics and KPIs |
-| GitHub | Version control and documentation |
-
-## Data Architecture
-
-The project uses a dimensional star-schema approach.
-
-**Fact table**
-- fact_supply_chain
-
-**Dimension tables**
-- dim_customer
-- dim_product
-- dim_shipping
-- dim_order_status
-- dim_delivery_status
-- dim_location
-- dim_date
-
-## Power BI Dashboard Pages
+## Dashboard previews
 
 ### 1. Executive Overview
-- Total Sales and Net Sales
-- Orders and Customers
-- Discount analysis
-- Monthly sales trends
-- Delivery status distribution
-- Sales by shipping mode and market
+![Executive Overview](01_executive_overview.png)
 
 ### 2. Delivery & Shipping Performance
-- Late delivery risk
-- Average actual versus scheduled shipping days
-- Delivery status analysis
-- Shipping mode performance
+![Delivery & Shipping](02_delivery_shipping.png)
 
 ### 3. Product & Category Analysis
-- Top 10 products by sales
-- Category and department performance
-- Net sales versus discounts
+![Product & Category](03_product_category.png)
 
 ### 4. Customer & Market Analysis
-- Top customers
-- Sales by market and region
-- Customer segment analysis
+![Customer & Market](04_customer_market.png)
 
 ### 5. Inventory Optimization Scenario
-- Historical unit demand
-- Average daily demand
-- Lead-time demand
-- Safety stock
-- Reorder point
-- Target stock level
-- Top products by demand
+![Inventory Planning](05_inventory_planning.png)
 
-## Key Business Findings
+## Project snapshot
 
-- Total gross sales: 36.78 million.
-- Total net sales: 33.05 million.
-- Total orders: 65,752.
-- Total customers: 20,652.
-- Late delivery risk: 54.83% of order items.
-- First Class shipping has the highest late-risk percentage at 95.32%.
-- Standard Class accounts for the largest shipping volume.
+| Metric | Result |
+|---|---:|
+| Source order-item records | 180,519 |
+| Distinct orders | 65,752 |
+| Distinct customers | 20,652 |
+| Distinct products | 118 |
+| Gross sales | 36.78M |
+| Net sales (sum of order_item_total) | 33.05M |
+| Late-risk order items | 98,977 (54.83%) |
+| First Class late-risk share | 95.32% |
 
-## Inventory Planning Methodology
+*Financial values are presented in the source dataset's units. Confirm the dataset's currency metadata before assigning a currency symbol.*
 
-The source dataset does not contain actual warehouse stock-on-hand or supplier lead-time records. Therefore, the inventory page is an assumption-based planning scenario.
+## Business objectives
 
-Planning assumptions:
+- Monitor sales, order, and customer performance.
+- Identify delivery-risk patterns and compare shipping modes.
+- Evaluate product, category, and department performance.
+- Compare customer segments, markets, and regions.
+- Demonstrate a transparent demand-based replenishment planning method.
 
-- Supplier lead time: 7 days.
-- Safety stock coverage: 3 days.
-- Target inventory coverage: 14 days.
+## Technology stack
+
+- **Python / Pandas / NumPy:** data exploration, cleaning, and validation
+- **MySQL:** relational storage and dimensional modeling
+- **SQL:** joins, aggregations, validation, and analytical views
+- **Power BI / DAX:** semantic model, KPIs, and interactive dashboards
+- **GitHub:** version control and project documentation
+
+## Data model
+
+The MySQL database is named `supply_chain_analytics`.
+
+**Fact table**
+- `fact_supply_chain` — order-item grain; composite business key `(order_id, order_item_id)`
+
+**Dimension tables**
+- `dim_customer`
+- `dim_product`
+- `dim_shipping`
+- `dim_order_status`
+- `dim_delivery_status`
+- `dim_location`
+- `dim_date`
+
+The project also used a staging table (`stg_supply_chain`) and analytical views for KPI, delivery, product, customer, shipping, market, and financial analysis. See [Project Documentation](Documentation/PROJECT_DOCUMENTATION.md).
+
+## Key findings
+
+- 54.83% of order-item rows are flagged with late-delivery risk.
+- First Class has the highest late-risk share among shipping modes (95.32%).
+- Standard Class has the largest order-item volume.
+- Average actual shipping time is approximately 3.50 days.
+- The inventory page is a scenario based on historical demand and explicit assumptions; it is not a view of actual warehouse stock.
+
+## Inventory planning scenario — assumptions
+
+The source data does not include actual stock-on-hand, supplier-specific lead times, reorder points, carrying costs, or procurement costs. The inventory page therefore uses the following illustrative assumptions:
+
+- Supplier lead time: **7 days**
+- Safety-stock coverage: **3 days**
+- Target inventory coverage: **14 days**
+- Historical date denominator: **1,133 calendar days**
 
 Calculations:
+- Average Daily Demand = Total Units Sold / 1,133
+- Lead Time Demand = Average Daily Demand × 7
+- Safety Stock = Average Daily Demand × 3
+- Reorder Point = Lead Time Demand + Safety Stock
+- Target Stock Level = Average Daily Demand × 14
 
-- Average Daily Demand = Total Units Sold / 1,133 historical calendar days.
-- Lead Time Demand = Average Daily Demand × 7.
-- Safety Stock = Average Daily Demand × 3.
-- Reorder Point = Lead Time Demand + Safety Stock.
-- Target Stock Level = Average Daily Demand × 14.
+These are demand-based estimates, not actual stock levels, verified reorder triggers, or measured stockout predictions. The simple model does not account for demand variability, seasonality, supplier reliability, minimum order quantities, or existing available stock.
 
-These calculations demonstrate a demand-based replenishment approach and should not be interpreted as actual inventory levels or verified stockout predictions.
+## Repository contents
 
-## Project Limitations
+- `Supply_Chain_Inventory_Optimization.pbix` — Power BI report
+- `01_*.png` through `05_*.png` — dashboard screenshots
+- `Documentation/PROJECT_DOCUMENTATION.md` — project workflow, model, KPI definitions, findings, and limitations
+- `Documentation/DAX_MEASURES.md` — core DAX measures
+- `SQL/00_database_inventory.sql` — read-only commands to inspect and recover the live database definitions
+- `SQL/README.md` — guidance for recovering the original SQL DDL and view definitions
+- `requirements.txt` — Python dependencies
+- `.gitignore` — excludes local environments, secrets, and data extracts
 
-- Actual inventory quantities are unavailable.
-- Supplier lead times are assumed.
-- Inventory holding costs and procurement costs are unavailable.
-- Late delivery risk is measured at the order-item level.
-- Profitability metrics require further validation before being used as financial KPIs.
+## Reproducing the project
 
-## Skills Demonstrated
+1. Obtain the DataCo Smart Supply Chain dataset from an authorized source. Check its license/terms before redistribution.
+2. Place the CSV at `Data/raw/DataCoSupplyChainDataset.csv` locally. The raw data is intentionally not committed.
+3. Create a Python virtual environment and install dependencies with `pip install -r requirements.txt`.
+4. Run the project notebook from top to bottom (the notebook is not currently included in this repository snapshot).
+5. Create or inspect the MySQL dimensional model. The original SQL DDL scripts were not present in the archive reviewed; follow [SQL recovery instructions](SQL/README.md) to export the exact definitions from the existing database.
+6. Open the PBIX in Power BI Desktop and configure the MySQL connection for your machine.
 
-- Data cleaning and quality validation
-- Python-based data preparation
-- MySQL database design
-- Star-schema dimensional modeling
-- SQL joins, aggregations and analytical views
-- Power BI data modeling
-- DAX measure development
-- Interactive dashboard development
-- Business insight generation
-- Inventory replenishment concepts
+## Privacy and repository hygiene
+
+Customer email, names, password, street, and ZIP/postal-code fields were excluded from the safe staging dataset during preparation. Do not commit credentials, `.env` files, database dumps containing personal information, virtual environments, or raw/processed customer-level extracts.
 
 ## Author
 
-**Shubham Kamble**
-
-Aspiring Data Analyst
-
-Technologies: Python | SQL | MySQL | Power BI
-
----
-
-*This project was developed for portfolio and educational purposes.*
-
-## Dashboard Previews
-
-### 1. Executive Overview
-![Executive Overview](Screenshots/01_executive_overview.png)
-
-### 2. Delivery & Shipping Performance
-![Delivery Performance](Screenshots/02_delivery_performance.png)
-
-### 3. Product & Category Analysis
-![Product Analysis](Screenshots/03_product_analysis.png)
-
-### 4. Customer & Market Analysis
-![Customer & Market](Screenshots/04_customer_market.png)
-
-### 5. Inventory Optimization Scenario
-![Inventory Optimization](Screenshots/05_inventory_optimization.png)
+**Shubham Kamble**  
+Aspiring Data Analyst  
+**Python | SQL | MySQL | Power BI | DAX | Data Modeling**
