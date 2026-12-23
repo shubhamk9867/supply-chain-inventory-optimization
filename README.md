@@ -152,3 +152,20 @@ Technologies: Python | SQL | MySQL | Power BI
 ---
 
 *This project was developed for portfolio and educational purposes.*
+
+## Dashboard Previews
+
+### 1. Executive Overview
+![Executive Overview](Screenshots/01_executive_overview.png)
+
+### 2. Delivery & Shipping Performance
+![Delivery Performance](Screenshots/02_delivery_performance.png)
+
+### 3. Product & Category Analysis
+![Product Analysis](Screenshots/03_product_analysis.png)
+
+### 4. Customer & Market Analysis
+![Customer & Market](Screenshots/04_customer_market.png)
+
+### 5. Inventory Optimization Scenario
+![Inventory Optimization](Screenshots/05_inventory_optimization.png)
